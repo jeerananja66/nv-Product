@@ -10,15 +10,22 @@ import BlogCreate from '../components/Blogs/CreateBlog.vue'
 import BlogEdit from '../components/Blogs/EditBlog.vue'
 import BlogShow from '../components/Blogs/ShowBlog.vue'
 
+import BookIndex from '../components/Books/Index.vue'
+import BookCreate from '../components/Books/BookCreate.vue'
+import BookEdit from '../components/Books/BookEdit.vue'
+import BookShow from '../components/Books/BookShow.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
+
     {
       path: '/',
       name: 'home',
-      component: () => import('../views/HomeView.vue'),
+      component: () => import('../views/HomeView.vue')
     },
+
+    // Users
     {
       path: '/users',
       name: 'users',
@@ -26,7 +33,7 @@ const router = createRouter({
     },
     {
       path: '/user/create',
-      name: 'users-create',
+      name: 'user-create',
       component: UserCreate
     },
     {
@@ -36,14 +43,18 @@ const router = createRouter({
     },
     {
       path: '/user/:userId',
-      name: 'user',
+      name: 'user-show',
       component: UserShow
     },
+
+    // Login
     {
       path: '/login',
       name: 'login',
       component: Login
     },
+
+    // Blogs
     {
       path: '/blogs',
       name: 'blogs',
@@ -51,7 +62,7 @@ const router = createRouter({
     },
     {
       path: '/blog/create',
-      name: 'blogs-create',
+      name: 'blog-create',
       component: BlogCreate
     },
     {
@@ -61,9 +72,32 @@ const router = createRouter({
     },
     {
       path: '/blog/:blogId',
-      name: 'blog',
+      name: 'blog-show',
       component: BlogShow
     },
+
+    // Books
+    {
+      path: '/books',
+      name: 'books',
+      component: BookIndex
+    },
+    {
+      path: '/book/create',
+      name: 'book-create',
+      component: BookCreate
+    },
+    {
+      path: '/book/edit/:bookId',
+      name: 'book-edit',
+      component: BookEdit
+    },
+    {
+      path: '/book/:bookId',
+      name: 'book-show',
+      component: BookShow
+    }
+
   ]
 })
 

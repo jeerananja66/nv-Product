@@ -1,14 +1,21 @@
 <template>
   <div id="app">
-    <back-header />
+    <Header />
     <router-view />
   </div>
 </template>
+
 <script>
+import Header from './components/Header.vue'
+
 export default {
-  name: 'App'
+  name: 'App',
+  components: {
+    Header
+  }
 }
 </script>
+
 <style scoped>
 #app {
   font-family: 'Avenir', Helvetica, Arial, sans-serif;

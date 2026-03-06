@@ -2,48 +2,47 @@ const isAuthenController = require('./controllers/isAuthenController')
 const UserController = require('./controllers/UserController')
 const UserAuthenController = require('./controllers/UserAuthenController')
 const BlogController = require('./controllers/BlogController')
-const UploadController = require('./controllers/UploadController')
+const UploadController = require('./controllers/UploadController')
 const ProductController = require('./controllers/ProductController')
-const fileUploadMiddleware = require('./middleware/fileUpload') // Import Middleware
+const BooksController = require('./controllers/BooksController') // เพิ่ม BooksController
+
+const fileUploadMiddleware = require('./middleware/fileUpload')
 
 module.exports = (app) => {
-  // เส้นทางเดิมจากบทที่ 4 (ถ้าอยากเก็บไว้)
-  // app.get('/status', (req, res) => res.send('server is running'))
-  // เส้นทางใหม่สำหรับ User Management แบบ MVC
+
+  // ================= USER =================
   app.get('/users', isAuthenController, UserController.index)
   app.post('/user', UserController.create)
   app.put('/user/:userId', UserController.put)
   app.delete('/user/:userId', UserController.remove)
   app.get('/user/:userId', UserController.show)
+
+  // login / register
   app.post('/login', UserAuthenController.login)
   app.post('/register', UserAuthenController.register)
-  // blog route
-  // create blog
+
+  // ================= BLOG =================
   app.post('/blog', BlogController.create)
-
-  // edit blog, suspend, active
   app.put('/blog/:blogId', BlogController.put)
-
-  // delete blog
   app.delete('/blog/:blogId', BlogController.remove)
-
-  // get blog by id
   app.get('/blog/:blogId', BlogController.show)
-
-  // get all blog
   app.get('/blogs', BlogController.index)
-  
-  // Route สำหรับ Upload โดยเฉพาะ
-  // logic: เรียก middleware ก่อน -> ถ้าผ่าน -> เรียก controller
-  app.post('/upload', fileUploadMiddleware, UploadController.upload)
 
-  // Delete File Route (เพิ่มใหม่)
+  // ================= UPLOAD =================
+  app.post('/upload', fileUploadMiddleware, UploadController.upload)
   app.post('/upload/delete', UploadController.deleteFile)
 
-  // Product routes
+  // ================= PRODUCT =================
   app.post('/product', ProductController.create)
   app.put('/product/:productId', ProductController.put)
   app.delete('/product/:productId', ProductController.remove)
   app.get('/product/:productId', ProductController.show)
   app.get('/products', ProductController.index)
+
+  // ================= BOOKS =================
+  app.post('/book', BooksController.create)          // create
+  app.put('/book/:bookId', BooksController.put)      // update
+  app.delete('/book/:bookId', BooksController.remove)// delete
+  app.get('/book/:bookId', BooksController.show)     // show 1
+  app.get('/books', BooksController.index)           // show all
 }
